@@ -93,7 +93,7 @@ const Navbar = () => {
           })}
         </ul>
 
-        <motion.a href="assets/Subash_Singh_Dhami_Resume.pdf" download className="hidden md:flex items-center gap-2 px-4 py-1.5 text-[13px] font-medium text-slate-400 hover:text-white border border-white/[0.06] hover:border-indigo/30 rounded-full transition-all duration-300" whileHover={{ y: -1 }}>
+        <motion.a href="assets/resume.pdf" download className="hidden md:flex items-center gap-2 px-4 py-1.5 text-[13px] font-medium text-slate-400 hover:text-white border border-white/[0.06] hover:border-indigo/30 rounded-full transition-all duration-300" whileHover={{ y: -1 }}>
           <FileDown className="w-3.5 h-3.5" /> Resume
         </motion.a>
 
@@ -132,7 +132,7 @@ const Navbar = () => {
                 );
               })}
               <div className="pt-3 border-t border-white/[0.04]">
-                <a href="assets/Subash_Singh_Dhami_Resume.pdf" download onClick={() => setMobileOpen(false)} className="flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-slate-400">
+                <a href="assets/resume.pdf" download onClick={() => setMobileOpen(false)} className="flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-slate-400">
                   <FileDown className="w-4 h-4" /> Resume
                 </a>
               </div>

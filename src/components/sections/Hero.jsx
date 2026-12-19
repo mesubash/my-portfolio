@@ -81,7 +81,7 @@ const Hero = () => {
 
         <motion.div variants={fadeUp} className="mt-5 text-center">
           <a
-            href="assets/Subash_Singh_Dhami_Resume.pdf"
+            href="assets/resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-indigo-light transition-colors duration-300"

@@ -7,6 +7,9 @@ import SectionHeading from "../ui/SectionHeading";
 import NodeBackground from "../ui/NodeBackground";
 import { contact, socials } from "../../data/social";
 
+// Optional. Without a form ID, submitting opens the visitor's email app.
+const FORM_ID = import.meta.env.VITE_FORMSPREE_FORM_ID;
+
 /* ─── Disposable email domains ─── */
 const disposableDomains = new Set([
   "10minutemail.com","guerrillamail.com","mailinator.com","temp-mail.org",
@@ -115,7 +118,7 @@ const StatusIcon = ({ status, loading }) => {
 
 /* ─── Contact Component ─── */
 const Contact = () => {
-  const [state, handleSubmit] = useForm("xvggerej");
+  const [state, handleSubmit] = useForm(FORM_ID || "unset");
   const [submitted, setSubmitted] = useState(false);
 
   const [name, setName] = useState("");
@@ -187,6 +190,14 @@ const Contact = () => {
     if (isDisposable(email)) { setEmailError("Please use a permanent email"); setEmailStatus("invalid"); return; }
     if (emailValidating) return;
     if (emailStatus === "invalid") return;
+
+    if (!FORM_ID) {
+      const message = new FormData(e.currentTarget).get("message") || "";
+      const subject = encodeURIComponent(`Message from ${name}`);
+      const body = encodeURIComponent(`${message}\n\n${name} (${email})`);
+      window.location.href = `mailto:${contact.email}?subject=${subject}&body=${body}`;
+      return;
+    }
 
     await handleSubmit(e);
   };
